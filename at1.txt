@@ -1,0 +1,95 @@
+Template — Caso de Teste 1
+ID: CT-001
+Título/Objetivo: Validar depósito com valor zero. Pré-condição: Conta "Tony" criada. Passos:
+
+Chamar a função
+Consultar o saldo da conta.
+Resultado esperado: O sistema deve rejeitar o depósito de valor zero e exibir uma mensagem de erro. 
+Resultado obtido: O sistema aceitou o depósito de 0 e exibiu "OK - Depósito realizado: 0". 
+Status (Pass/Fail): FAIL 
+Evidência: Teste N1 - Depósito com valor zero -> OK - Depósito realizado: 0
+
+Template — Caso de Teste 2
+ID: CT-002
+Título/Objetivo: Validar depósito de valor negativo. Pré-condição: Conta "tony" com saldo de 700.0. 
+Passos:
+
+Chamar a função
+Consultar o saldo atual
+Resultado esperado: O sistema deve bloquear depósitos negativos. O saldo não deve diminuir. 
+Resultado obtido: O sistema processou o valor negativo como uma subtração do saldo. 
+Status (Pass/Fail): Fail 
+Evidência: Teste N2 - Depósito negativo -> OK - Depósito realizado: -100 | SALDO tony = 600.0
+
+Template — Caso de Teste 3
+ID: CT-003
+Título/Objetivo: Validar tentativa de saque acima do saldo disponível. 
+Pré-condição: Conta "tony" com saldo de 600.0. 
+Passos:
+
+Chamar a função sacar 100000.
+Resultado esperado: O sistema deve impedir o saque e exibir "ERRO - Saldo insuficiente". 
+Resultado obtido: O sistema bloqueou a operação corretamente. 
+Status (Pass/Fail): PASS 
+Evidência: Teste N3 - Saque acima do saldo -> ERRO - Saldo insuficiente
+
+PARTE 05 — Bug Report (atividade)
+Agora escolha 3 falhas que você observou e registre o Bug Report profissional de cada uma delas.
+
+Dicas
+O bug deve ser reproduzível (passos claros)
+Inclua o Resultado esperado e o Resultado obtido
+Inclua evidência (saída do notebook)
+Sugestões de bugs (se apareceram na sua execução):
+
+Sistema aceita depósito com valor 0
+Sistema aceita depósito com valor negativo
+Template — Bug Report
+Título: Sistema permite depósitos negativos, resultando em decréscimo indevido de saldo. 
+Severidade (Baixa/Média/Alta): Alta (Afeta a integridade financeira e lógica do saldo).
+Prioridade (Baixa/Média/Alta): Alta (Correção urgente necessária para evitar perda de fundos). 
+Ambiente: Google Colab / Python 3.x / Banco do Stark Google Colab/ Banco do Stark.
+
+Descrição: A função depositar não valida se o parâmetro valor é positivo. Ao inserir um número negativo, o operador += subtrai o valor do saldo do cliente.
+
+Passos para reproduzir:
+
+Realizar um depósito positivo inicial (ex: 1000).
+Realizar um depósito de valor -100.
+Verificar o saldo final.
+Resultado esperado: O sistema deve retornar um erro informando que apenas valores positivos são permitidos. 
+Resultado obtido: O saldo foi reduzido de 700.0 para 600.0. 
+Evidência: Depósito realizado: -100 seguido de SALDO tony = 600.0 
+Impacto/Risco: Risco de fraude depósito acaba funcionando como um saque não autorizado.
+
+Template — Bug Report
+Título: Sistema permite a conclusão de depósitos com valor igual a zero. 
+Severidade (Baixa/Média/Alta): Baixa 
+Prioridade (Baixa/Média/Alta): 
+Média Ambiente: Google Colab / Python 3.x / Banco do Stark Google Colab/ Banco do Stark.
+
+Descrição: O sistema processa depósitos de $0.00 como operações bem-sucedidas, poluindo o extrato do cliente com transações irrelevantes.
+
+Passos para reproduzir:
+
+Chamar banco.depositar('nome_do_usuario', 0).
+Resultado esperado: O sistema deve ignorar a operação ou retornar um aviso de "Valor inválido". 
+Resultado obtido: Exibe a mensagem "OK - Depósito realizado: 0". 
+Evidência: Teste N1 - Depósito com valor zero -> OK - Depósito realizado: 0 
+Impacto/Risco: Impacto na experiência do usuário e armazenamento desnecessário de dados no histórico (extrato).
+
+Template — Bug Report
+Título: Tentativa de saque superior ao saldo disponível é bloqueada, mas não gera log de erro no extrato. 
+Severidade (Baixa/Média/Alta): Baixa 
+Prioridade (Baixa/Média/Alta): Baixa 
+Ambiente: Google Colab / Python 3.x / Banco do Stark Google Colab/ Banco do Stark.
+
+Descrição: Ao tentar realizar um saque de um valor maior do que o saldo atual da conta (ex: tentar sacar 100.000tendoapenas700,00), o sistema identifica corretamente a falta de fundos.
+
+Passos para reproduzir:
+
+Depositar 1000.2.Tentarsacar100.000
+Consultar o extrato.
+Resultado esperado: O sistema deve exibir "ERRO - Saldo insuficiente" e, idealmente, registrar no extrato a tentativa negada para fins de auditoria e segurança do usuário. 
+Resultado obtido: O sistema exibe a mensagem de erro, mas o extrato permanece como se a tentativa nunca tivesse ocorrido. 
+Evidência: ERRO - Saldo insuficiente Impacto/Risco: Baixo O dinheiro está seguro, porém a falta de log de tentativas negadas
